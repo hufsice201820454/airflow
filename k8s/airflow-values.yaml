@@ -1,0 +1,27 @@
+# Example Helm values for deploying the custom Airflow image.
+# Use with the official Apache Airflow Helm chart and adjust image/tag.
+
+images:
+  airflow:
+    repository: your-registry/graph-db-airflow
+    tag: latest
+    pullPolicy: IfNotPresent
+
+env:
+  - name: AIRFLOW__CORE__LOAD_EXAMPLES
+    value: "False"
+
+dags:
+  persistence:
+    enabled: false
+
+workers:
+  persistence:
+    enabled: true
+
+rbac:
+  create: true
+
+serviceAccount:
+  create: true
+  name: airflow

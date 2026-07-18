@@ -1,0 +1,19 @@
+project:
+  id: ${GRAPH_PROJECT_ID:-backend-model}
+  name: ${GRAPH_PROJECT_NAME:-backend-model}
+
+source:
+  mode: local
+  base_path: ${SOURCE_REPO_PATH:-/opt/airflow/data/backend-model}
+  include_tests: false
+  file_encoding: utf-8
+
+neo4j:
+  uri: ${NEO4J_URI:-bolt://neo4j:7687}
+  user: ${NEO4J_USER:-neo4j}
+  password: ${NEO4J_PASSWORD:-}
+  database: ${NEO4J_DATABASE:-neo4j}
+
+ingestion:
+  batch_size: 500
+  log_level: INFO
